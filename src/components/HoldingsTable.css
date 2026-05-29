@@ -1,0 +1,325 @@
+.holdings-section {
+  background: #0f1923;
+  border: 1px solid #1e2d3d;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.holdings-header {
+  padding: 24px 28px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.holdings-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.holdings-title {
+  font-family: "Sora", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.selected-badge {
+  background: rgba(99,179,237,0.15);
+  border: 1px solid rgba(99,179,237,0.3);
+  color: #63b3ed;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.holdings-subtitle {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.4);
+  margin: 0;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.holdings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.holdings-table thead tr {
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.holdings-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: rgba(255,255,255,0.4);
+  white-space: nowrap;
+  background: rgba(255,255,255,0.02);
+}
+
+.th-check { width: 48px; }
+
+.sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.2s;
+}
+
+.sortable:hover { color: rgba(255,255,255,0.7); }
+
+.sort-icon {
+  margin-left: 4px;
+  font-size: 0.8rem;
+}
+.sort-icon.neutral { opacity: 0.3; }
+.sort-icon.active { color: #63b3ed; }
+
+.holding-row {
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.holding-row:hover {
+  background: rgba(255,255,255,0.04);
+}
+
+.holding-row.selected {
+  background: rgba(99,179,237,0.06);
+  border-left: 3px solid #63b3ed;
+}
+
+.holding-row td {
+  padding: 14px 16px;
+  vertical-align: middle;
+}
+
+.td-check { width: 48px; }
+
+/* Custom Checkbox */
+.custom-checkbox {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+}
+
+.custom-checkbox input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  width: 0;
+  height: 0;
+}
+
+.checkmark {
+  position: absolute;
+  top: 0; left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 2px solid rgba(255,255,255,0.25);
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.custom-checkbox input:checked ~ .checkmark {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+
+.custom-checkbox input:checked ~ .checkmark::after {
+  content: "";
+  position: absolute;
+  left: 4px; top: 1px;
+  width: 5px; height: 9px;
+  border: 2px solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.custom-checkbox input:indeterminate ~ .checkmark {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+
+.custom-checkbox input:indeterminate ~ .checkmark::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 6px;
+  width: 8px;
+  height: 2px;
+  background: #fff;
+  border: none;
+  transform: none;
+}
+
+.asset-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.coin-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: rgba(255,255,255,0.05);
+}
+
+.coin-fallback {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+.asset-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.coin-symbol {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #e8edf2;
+}
+
+.coin-name {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.4);
+}
+
+.holdings-cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.holdings-amount {
+  font-weight: 600;
+  color: #e8edf2;
+}
+
+.holdings-avg {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.4);
+}
+
+.price-cell {
+  font-weight: 600;
+  color: #e8edf2;
+}
+
+.gain-cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.gain {
+  font-weight: 700;
+  font-family: "Sora", monospace;
+}
+
+.gain.pos { color: #34d399; }
+.gain.neg { color: #f87171; }
+
+.balance {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.35);
+}
+
+.sell-amount {
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  display: inline-block;
+  min-width: 80px;
+}
+
+.sell-amount.active {
+  background: rgba(52,211,153,0.1);
+  border: 1px solid rgba(52,211,153,0.25);
+}
+
+.sell-value {
+  color: #34d399;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.sell-placeholder {
+  color: rgba(255,255,255,0.2);
+}
+
+.view-all-btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  color: #63b3ed;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: "Sora", sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.view-all-btn:hover {
+  background: rgba(99,179,237,0.06);
+}
+
+.table-error {
+  padding: 40px;
+  text-align: center;
+  color: #f87171;
+  font-size: 0.88rem;
+}
+
+/* Skeleton rows */
+.skeleton-row td { padding: 14px 16px; }
+.cell-skeleton {
+  height: 20px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.04) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@media (max-width: 768px) {
+  .holdings-table th,
+  .holdings-table td { padding: 10px 10px; }
+  .holdings-table { font-size: 0.75rem; }
+  .holdings-header { padding: 18px 16px 12px; }
+}
